@@ -4,7 +4,7 @@ Personennetz ist ein Stammbaum für dich und deine Frau. Du siehst Familie, Freu
 
 ## Starten
 
-1. Öffne `personennetz/index.html` in Chrome.
+1. Öffne `index.html` in Chrome.
 2. Beim ersten Start trägst du deinen Namen und den Namen deiner Frau ein.
 3. Die Anwendung legt euch beide als Partner an.
 

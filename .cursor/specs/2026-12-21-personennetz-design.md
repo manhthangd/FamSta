@@ -70,7 +70,7 @@ Die Hauptansicht stellt eine gewählte Person in die Mitte. Daneben stehen ihre 
 
 Die Suche findet Personen, deren Name den eingegebenen Text enthält. Ein Treffer öffnet die Person in der Hauptansicht.
 
-Nach jeder Änderung speichert die Anwendung die Daten im Browser. Zusätzlich wählst du in Chrome einmal eine JSON-Datei. Danach schreibt Chrome nach jeder Änderung in diese Datei. Du kannst eine vorhandene JSON-Datei öffnen. Vor dem Ersetzen der aktuellen Daten fragt die Anwendung nach. Ist die JSON-Datei ungültig, bleiben die aktuellen Daten erhalten und die Anwendung zeigt einen Fehler. Schlägt das Schreiben in die Datei fehl, bleiben die Daten im Browser erhalten und die Anwendung zeigt einen Fehler. Du öffnest die Anwendung in Chrome direkt über die Datei `personennetz/index.html`.
+Nach jeder Änderung speichert die Anwendung die Daten im Browser. Zusätzlich wählst du in Chrome einmal eine JSON-Datei. Danach schreibt Chrome nach jeder Änderung in diese Datei. Du kannst eine vorhandene JSON-Datei öffnen. Vor dem Ersetzen der aktuellen Daten fragt die Anwendung nach. Ist die JSON-Datei ungültig, bleiben die aktuellen Daten erhalten und die Anwendung zeigt einen Fehler. Schlägt das Schreiben in die Datei fehl, bleiben die Daten im Browser erhalten und die Anwendung zeigt einen Fehler. Du öffnest die Anwendung in Chrome direkt über die Datei `index.html`.
 
 Ohne Datenbank meint hier: keine eigene Datenbank und kein Datenbankserver. Der Browser darf die Arbeitskopie lokal halten. Die JSON-Datei ist die Datei, die du behalten und später wieder öffnen kannst.
 
@@ -87,7 +87,7 @@ Es gibt kein vorhandenes Muster für diese Anwendung im Repository. Die Trennung
 ## Betroffene Dateien
 
 - `.cursor/specs/2026-12-21-personennetz-design.md`
-- `personennetz/index.html`
+- `index.html`
 - `personennetz/app.css`
 - `personennetz/modell.js`
 - `personennetz/speicher.js`
@@ -96,7 +96,7 @@ Es gibt kein vorhandenes Muster für diese Anwendung im Repository. Die Trennung
 
 ## Datenfluss
 
-1. Du öffnest `personennetz/index.html` in Chrome auf dem Mac.
+1. Du öffnest `index.html` in Chrome auf dem Mac.
 2. Die Anwendung lädt die Arbeitskopie aus dem Browser. Fehlt sie, startet die Ersteinrichtung mit den zwei Startpersonen.
 3. Du kannst eine JSON-Datei öffnen oder eine JSON-Datei für das spätere Schreiben wählen.
 4. Du suchst eine Person oder legst eine Person an.
@@ -132,7 +132,7 @@ Es gibt keine Tests für die Oberfläche.
 
 ## Akzeptanzkriterien
 
-1. Die Anwendung öffnet sich in Chrome auf dem Mac über `personennetz/index.html`.
+1. Die Anwendung öffnet sich in Chrome auf dem Mac über `index.html`.
 2. Nach der Ersteinrichtung siehst du dich und deine Frau als Partner.
 3. Du kannst eine Person mit Name, Notiz, Geburtstag, Telefon, E-Mail, optionalem Geschlecht, verstorben und Sterbedatum anlegen und bearbeiten. Du kannst eine Partnerschaft außer der zwischen dir und deiner Frau als geschieden markieren. Du kannst jede Person außer den zwei Startpersonen löschen.
 4. Du kannst die direkten Beziehungen Elternteil, Kind, Partner, Geschwister, Freund und Bekannter setzen.
