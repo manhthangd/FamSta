@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personennetz</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="meldung" class="meldung" hidden></div>
+
+    <section id="wiederherstellung" class="einrichtung" hidden>
+      <h1>Personennetz</h1>
+      <p>
+        Die gespeicherte Arbeitskopie im Browser ist ungültig. Die bisherigen
+        Daten bleiben erhalten, bis du eine gespeicherte Datei lädst oder die
+        Neueinrichtung bestätigst.
+      </p>
+      <div class="aktionen">
+        <button type="button" id="rettung-json-oeffnen">Gespeicherte Datei laden</button>
+        <button type="button" id="rettung-neu" class="leicht">Neu einrichten</button>
+      </div>
+    </section>
+
+    <section id="einrichtung" class="einrichtung" hidden>
+      <h1>Personennetz</h1>
+      <p>Lege zuerst dich und deine Frau an. Beide werden Partner.</p>
+      <form id="einrichtung-form">
+        <label>
+          Dein Name
+          <input id="name-ich" name="nameIch" required autocomplete="name" />
+        </label>
+        <label>
+          Name deiner Frau
+          <input id="name-frau" name="nameFrau" required />
+        </label>
+        <button type="submit">Starten</button>
+      </form>
+    </section>
+
+    <div id="anwendung" hidden>
+      <header class="kopf">
+        <h1>Personennetz</h1>
+        <label class="suche">
+          Suche
+          <input id="suche" type="search" placeholder="Name eingeben" />
+        </label>
+        <div class="filter-gruppe">
+          <div class="filter" id="filter">
+            <button type="button" data-filter="alle" class="aktiv">Alle</button>
+            <button type="button" data-filter="familie">Nur Familie</button>
+            <button type="button" data-filter="freunde">Freunde & Bekannte</button>
+          </div>
+          <div class="fokus" id="fokus">
+            <div class="filter">
+              <button type="button" data-fokus="alle" class="aktiv">Alle Familien</button>
+            </div>
+            <div class="filter fokus-gruppe">
+              <span class="fokus-titel">Deine Familie</span>
+              <button type="button" data-fokus="meine">Meine Familie</button>
+              <button type="button" data-fokus="vater">Vater</button>
+              <button type="button" data-fokus="mutter">Mutter</button>
+            </div>
+            <div class="filter fokus-gruppe">
+              <span class="fokus-titel">Familie deiner Frau</span>
+              <button type="button" data-fokus="frau">Frau</button>
+              <button type="button" data-fokus="schwiegervater">Schwiegervater</button>
+              <button type="button" data-fokus="schwiegermutter">Schwiegermutter</button>
+            </div>
+          </div>
+        </div>
+        <div class="aktionen">
+          <button type="button" id="person-anlegen">Person anlegen</button>
+          <button type="button" id="json-oeffnen">Gespeicherte Datei laden</button>
+          <button type="button" id="json-herunterladen" title="Lädt die aktuellen Daten als Datei personennetz.json herunter.">Herunterladen</button>
+          <button type="button" id="leiste-umschalten" class="leicht">Seitenleiste</button>
+        </div>
+        <p id="speicherstand" class="speicherstand"></p>
+      </header>
+
+      <ul id="suchtreffer" class="suchtreffer" hidden></ul>
+
+      <div class="arbeitsflaeche">
+        <section class="graph-bereich">
+          <div id="graph-flaeche" class="graph-flaeche"></div>
+          <p id="sicht-hinweis" class="sicht-hinweis"></p>
+          <div class="graph-steuerung">
+            <button type="button" id="zoom-plus">+</button>
+            <button type="button" id="zoom-minus">−</button>
+            <button type="button" id="alles-zeigen">Alles zeigen</button>
+            <button type="button" id="neu-anordnen">Neu anordnen</button>
+          </div>
+          <aside class="legende" aria-label="Legende">
+            <p><span class="linie partner"></span> Partner</p>
+            <p><span class="linie geschieden"></span> geschieden</p>
+            <p><span class="linie eltern"></span> Eltern / Kind</p>
+            <p><span class="linie bekannter"></span> Bekannter</p>
+            <p><span class="kreuz">†</span> verstorben</p>
+            <p><span class="farbe start"></span> Du / deine Frau</p>
+            <p><span class="farbe nah"></span> nah verwandt</p>
+            <p><span class="farbe fern"></span> fern verwandt</p>
+            <p><span class="farbe freund"></span> Freund / Bekannter</p>
+            <p><span class="farbe ohne"></span> ohne Verbindung</p>
+          </aside>
+        </section>
+
+        <aside id="seitenleiste" class="seitenleiste">
+          <section id="person-details" class="karte">
+            <p class="leise">Wähle eine Person im Graphen.</p>
+          </section>
+
+          <section id="person-formular" class="karte" hidden>
+            <h2 id="person-formular-titel">Person</h2>
+            <form id="person-form">
+              <input type="hidden" id="person-id" />
+              <label>
+                Name
+                <input id="person-name" required />
+              </label>
+              <label>
+                Geschlecht
+                <select id="person-geschlecht">
+                  <option value="">ohne Angabe</option>
+                  <option value="weiblich">weiblich</option>
+                  <option value="maennlich">männlich</option>
+                </select>
+              </label>
+              <label>
+                Geburtstag
+                <input id="person-geburtstag" type="date" />
+              </label>
+              <label class="zeile">
+                <input id="person-verstorben" type="checkbox" />
+                verstorben
+              </label>
+              <label>
+                Sterbedatum
+                <input id="person-sterbedatum" type="date" />
+              </label>
+              <fieldset>
+                <legend>Eigene Bezeichnungen</legend>
+                <div id="person-bezeichnungen"></div>
+              </fieldset>
+              <label>
+                Notizen
+                <textarea id="person-notiz" rows="3"></textarea>
+              </label>
+              <div class="form-aktionen">
+                <button type="submit">Speichern</button>
+                <button type="button" id="person-abbrechen">Abbrechen</button>
+              </div>
+            </form>
+          </section>
+
+          <section id="beziehung-formular" class="karte">
+            <h2>Beziehung setzen</h2>
+            <form id="beziehung-form">
+              <label>
+                Person
+                <select id="beziehung-person"></select>
+              </label>
+              <label>
+                Art
+                <select id="beziehung-art">
+                  <optgroup label="Direkte Beziehungen">
+                    <option value="elternteil">ist Elternteil von</option>
+                    <option value="kind">ist Kind von</option>
+                    <option value="partner">ist Partner von</option>
+                    <option value="geschwister">ist Geschwister von</option>
+                    <option value="freund">ist Freund von</option>
+                    <option value="bekannter">ist Bekannter von</option>
+                  </optgroup>
+                  <optgroup label="Indirekte Beziehungen (manuell)">
+                    <option value="schwiegerelternteil">ist Schwiegerelternteil von</option>
+                    <option value="schwiegerkind">ist Schwiegerkind von</option>
+                    <option value="schwager">ist Schwager / Schwägerin von</option>
+                    <option value="grosselternteil">ist Großelternteil von</option>
+                    <option value="enkel">ist Enkel von</option>
+                    <option value="onkel_tante">ist Onkel / Tante von</option>
+                    <option value="nichte_neffe">ist Nichte / Neffe von</option>
+                    <option value="cousin">ist Cousin / Cousine von</option>
+                  </optgroup>
+                </select>
+              </label>
+              <p id="beziehung-vorschau" class="hinweis"></p>
+              <button type="submit">Beziehung setzen</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script src="modell.js"></script>
+    <script src="graph.js"></script>
+    <script src="speicher.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,505 @@
+:root {
+  color-scheme: light;
+  --hintergrund: #f4f1ea;
+  --karte: #fffdf8;
+  --rand: #d7cfc0;
+  --text: #2b261f;
+  --leise: #6b6256;
+  --akzent: #3d5a45;
+  --akzent-text: #fff;
+  --fehler: #8a2f2f;
+  --fehler-hg: #f8e8e6;
+  --start: #2c4a6e;
+  --freund: #6b4c7a;
+  --ohne: #8a8175;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: var(--hintergrund);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.6rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  background: var(--akzent);
+  color: var(--akzent-text);
+  border: 0;
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+button.leicht {
+  background: transparent;
+  color: var(--akzent);
+  border: 1px solid var(--rand);
+}
+
+.meldung {
+  margin: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.4rem;
+  background: #e7efe8;
+}
+
+.meldung.fehler {
+  background: var(--fehler-hg);
+  color: var(--fehler);
+}
+
+.einrichtung {
+  max-width: 28rem;
+  margin: 4rem auto;
+  padding: 1.5rem;
+  background: var(--karte);
+  border: 1px solid var(--rand);
+  border-radius: 0.8rem;
+}
+
+.einrichtung form,
+#person-form,
+#beziehung-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+#wiederherstellung .aktionen {
+  margin-top: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+label.zeile {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+label.zeile input {
+  width: auto;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--rand);
+  border-radius: 0.35rem;
+  background: #fff;
+}
+
+#anwendung {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.kopf {
+  display: grid;
+  grid-template-columns: auto minmax(12rem, 1fr) auto auto;
+  gap: 0.7rem 1rem;
+  align-items: end;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--rand);
+  background: var(--karte);
+}
+
+.kopf h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.filter-gruppe,
+.filter,
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-gruppe {
+  gap: 0.4rem 1rem;
+  align-items: end;
+}
+
+.fokus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
+  align-items: end;
+}
+
+.fokus-gruppe {
+  padding: 0.25rem 0.35rem 0.3rem;
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+  background: #f7f3eb;
+}
+
+.fokus-titel {
+  align-self: center;
+  padding: 0 0.25rem;
+  color: var(--leise);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.filter button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--rand);
+}
+
+.filter button.aktiv {
+  background: var(--akzent);
+  color: var(--akzent-text);
+  border-color: var(--akzent);
+}
+
+.speicherstand,
+.hinweis,
+.leise {
+  color: var(--leise);
+  margin: 0;
+}
+
+.speicherstand {
+  grid-column: 1 / -1;
+}
+
+.suchtreffer {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 1rem 0.8rem;
+  background: var(--karte);
+  border-bottom: 1px solid var(--rand);
+}
+
+.suchtreffer button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  padding: 0.35rem 0;
+}
+
+.arbeitsflaeche {
+  display: grid;
+  grid-template-columns: 1fr minmax(18rem, 22rem);
+  min-height: 0;
+  flex: 1;
+}
+
+.arbeitsflaeche.leiste-zu {
+  grid-template-columns: 1fr;
+}
+
+.arbeitsflaeche.leiste-zu .seitenleiste {
+  display: none;
+}
+
+.graph-bereich {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.graph-flaeche,
+.graph-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background:
+    linear-gradient(#efe8dc 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #efe8dc 1px, transparent 1px) 0 0 / 24px 24px,
+    #f7f3eb;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.graph-steuerung {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.sicht-hinweis {
+  position: absolute;
+  left: 0.8rem;
+  top: 0.8rem;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--leise);
+  pointer-events: none;
+}
+
+.legende {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.legende p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.15rem 0;
+}
+
+.linie {
+  width: 1.4rem;
+  height: 0;
+  border-top: 2px solid #5c564c;
+}
+
+.linie.partner {
+  border-top-width: 4px;
+  border-color: #2c4a6e;
+}
+
+.linie.geschieden {
+  border-top-style: dashed;
+  border-color: #2c4a6e;
+}
+
+.kreuz {
+  display: inline-block;
+  width: 1.4rem;
+  font-weight: 700;
+}
+
+.linie.bekannter {
+  border-top-style: dotted;
+}
+
+.farbe {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.2rem;
+  border: 1px solid var(--rand);
+}
+
+.farbe.start { background: #d9e4f2; }
+.farbe.nah { background: #dceadf; }
+.farbe.fern { background: #f0e6cf; }
+.farbe.freund { background: #eadff0; }
+.farbe.ohne { background: #ece7df; }
+
+.seitenleiste {
+  overflow: auto;
+  border-left: 1px solid var(--rand);
+  background: var(--karte);
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.karte {
+  background: var(--karte);
+  border: 1px solid var(--rand);
+  border-radius: 0.7rem;
+  padding: 1rem;
+}
+
+.gruppe {
+  margin-bottom: 0.9rem;
+}
+
+.gruppe-klappbar summary {
+  cursor: pointer;
+}
+
+.gruppe-klappbar summary h3 {
+  display: inline;
+}
+
+.gruppe ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.gruppe li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.gruppe button,
+.chip {
+  background: transparent;
+  color: var(--akzent);
+  padding: 0;
+}
+
+.gruppe button.entfernen {
+  color: var(--leise);
+}
+
+.rolle-zeile {
+  margin: 0.6rem 0 0;
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+}
+
+.chip {
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  color: var(--text);
+}
+
+.form-aktionen,
+.person-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+fieldset {
+  border: 1px solid var(--rand);
+  border-radius: 0.4rem;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.25rem 0;
+}
+
+fieldset input {
+  width: auto;
+}
+
+.kante {
+  stroke: #7a7368;
+  stroke-width: 1.6;
+}
+
+.kante-partner {
+  stroke: #2c4a6e;
+  stroke-width: 4;
+}
+
+.kante-geschieden {
+  stroke: #2c4a6e;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.kante-bekannter {
+  stroke-dasharray: 2 5;
+}
+
+.ohne-titel {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #6b6256;
+}
+
+.knoten rect {
+  fill: #fffdf8;
+  stroke: #cfc6b6;
+  stroke-width: 1.4;
+}
+
+.knoten-start rect { fill: #d9e4f2; }
+.knoten-nah rect { fill: #dceadf; }
+.knoten-fern rect { fill: #f0e6cf; }
+.knoten-freund rect { fill: #eadff0; }
+.knoten-ohne rect { fill: #ece7df; }
+
+.knoten-verstorben rect {
+  stroke: #8a847a;
+}
+
+.knoten-verstorben .knoten-name,
+.knoten-verstorben .knoten-rolle {
+  fill: #6b6560;
+}
+
+.knoten-kreuz {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #6b6560;
+}
+
+.knoten-gewaehlt rect {
+  stroke: #b4532a;
+  stroke-width: 2.6;
+}
+
+.knoten-name {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #2b261f;
+}
+
+.knoten-rolle {
+  font-size: 12px;
+  fill: #6b6256;
+}
+
+.knoten-badge {
+  fill: #b4532a;
+}
+
+@media (max-width: 960px) {
+  .kopf {
+    grid-template-columns: 1fr;
+  }
+
+  .arbeitsflaeche {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(22rem, 1fr) auto;
+  }
+}
